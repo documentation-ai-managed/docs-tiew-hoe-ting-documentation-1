@@ -1,0 +1,135 @@
+---
+title: Changelog
+description: Track updates and new features released for Tiew Hoe Ting Documentation.
+---
+
+## Overview
+
+Tiew Hoe Ting Documentation keeps you informed with regular updates that enhance your documentation experience. Review recent releases below to see new features, improvements, and bug fixes. You receive automatic notifications for major versions.
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#v1-2-0">
+    v1.2.0 brings advanced search and dark mode.
+  </Card>
+  <Card title="Upgrade Guide" icon="settings" href="#upgrade">
+    Follow steps to update your instance.
+  </Card>
+  <Card title="Report Issues" icon="github" href="https://github.com/tiewhoeting/docs/issues" target="_blank">
+    Found a bug? Open an issue.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Bookmark this page and check back monthly for new releases. Enable email notifications in your account settings.
+</Callout>
+
+## Version History Summary
+
+| Version | Release Date | Key Changes                  |
+|---------|--------------|------------------------------|
+| v1.2.0  | 2024-10-15  | Search improvements, dark mode |
+| v1.1.0  | 2024-09-01  | Collaboration tools          |
+| v1.0.0  | 2024-07-20  | Initial stable release       |
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added full-text search across all documentation pages with fuzzy matching.
+- Introduced dark mode toggle in user preferences.
+- Integrated Mermaid diagram rendering for flowcharts.
+
+## Improvements
+
+- Enhanced MDX parsing speed by `{30%}` for large sites.
+- Better mobile responsiveness for code blocks.
+
+## Bug Fixes
+
+- Fixed nested JSX component rendering issues.
+- Resolved frontmatter parsing errors with special characters.
+
+</Update>
+
+<Update label="2024-09-01" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Real-time collaboration editing for teams.
+- Customizable navigation sidebar with drag-and-drop.
+
+## Improvements
+
+- Optimized image loading with lazy attributes.
+
+## Bug Fixes
+
+- Corrected table alignment in RTL languages.
+- Patched security vulnerability in API endpoints.
+
+</Update>
+
+<Update label="2024-07-20" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX rendering engine with component support.
+- YAML frontmatter validation.
+- Built-in preview mode for edits.
+
+## Breaking Changes
+
+- Updated default theme colors to use brand `{ #3B82F6 }`.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your Tiew Hoe Ting Documentation instance.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Create a full backup of your repository.
+  </Step>
+  <Step title="Update Package" icon="package">
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install tiewhoeting-docs@latest
+```
+```bash
+yarn add tiewhoeting-docs@latest
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Rebuild and Deploy" icon="rocket">
+    Run `npm run build` and deploy to your host.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Docker" icon="container">
+    Update your `docker-compose.yml`:
+
+````yaml
+version: '3'
+services:
+  docs:
+    image: tiewhoeting/docs:v1.2.0
+````
+  </Tab>
+  <Tab title="Vercel" icon="cloud">
+    Change `vercel.json`:
+
+```json
+{
+  "builds": [{ "src": "package.json", "use": "@vercel/node" }]
+}
+```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Migration Guide" default-open="false">
+  For sites with custom components, review the `{breaking-changes}` section in each release. Test in staging first.
+</Expandable>

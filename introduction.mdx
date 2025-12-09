@@ -1,0 +1,131 @@
+---
+title: Welcome to Tiew Hoe Ting Documentation
+description: An overview of the Tiew Hoe Ting documentation platform, designed to help you organize and manage project documentation efficiently.
+---
+
+## Platform Overview
+
+Tiew Hoe Ting Documentation provides a powerful platform to create, organize, and publish stunning documentation sites. You build interactive pages using MDX, leveraging rich components like Cards, Steps, and Tabs for engaging content. The platform handles hosting, search, and versioning, so you focus on writing clear guides.
+
+This space serves as your central hub for project docs. Organize content hierarchically, collaborate with teams, and customize with your brand color `#3B82F6`.
+
+```mermaid
+graph TD
+    A[Create Project] --> B[Add MDX Pages]
+    B --> C[Use Components]
+    C --> D[Publish Site]
+    D --> E[Share & Update]
+```
+
+## Key Benefits
+
+Experience these core advantages that streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Rich Components" icon="components" href="/docs/components">
+    Access 20+ MDX components including `<Steps>`, `<Tabs>`, and `<Callout>` for dynamic pages.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Track changes with Git integration and rollback to any version instantly.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/navigation">
+    Built-in full-text search and sidebar navigation keep users oriented.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Start small—your first page deploys in under 2 minutes.
+</Callout>
+
+## Getting Started
+
+Follow these steps to launch your first documentation site.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at the dashboard. Verify your email to unlock unlimited projects.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Project" and select "Documentation Site". Name it, e.g., "MyApp Docs".
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Create `introduction.mdx` with frontmatter and components. Preview live changes.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit "Publish". Share your custom domain or use the provided subdomain.
+  </Step>
+</Steps>
+
+## Platform-Specific Setup
+
+Choose your preferred environment to integrate Tiew Hoe Ting.
+
+<Tabs>
+  <Tab title="Web Editor" icon="edit-3">
+    Use the built-in editor for drag-and-drop components.
+
+    <CodeGroup tabs="MDX Example">
+      ```mdx
+      ---
+      title: Quick Start
+      ---
+      
+      ## Hello World
+      
+      <Callout kind="tip">Welcome!</Callout>
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install and sync locally for Git workflows.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install -g @tiewhoeting/cli
+      tiew-cli init my-docs
+      ```
+      ```bash
+      yarn global add @tiewhoeting/cli
+      tiew-cli init my-docs
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for automatic deploys.
+
+    ```bash
+    # Add webhook to your repo settings
+    tiew-cli link --repo owner/my-docs
+    ```
+  </Tab>
+</Tabs>
+
+## Frequently Asked Questions
+
+<ExpandableGroup>
+  <Expandable title="How do I customize themes?" default-open="true">
+    Edit `theme.config.js` with your brand color:
+
+    ```javascript
+    export default {
+      color: '#3B82F6',
+      logo: '/logo.svg'
+    };
+    ```
+
+    Changes apply on next publish.
+  </Expandable>
+  <Expandable title="What about API access?">
+    Use the REST API for automation.
+
+    <ParamField path="projects" param-type="GET" required="true">
+      List your projects.
+    </ParamField>
+
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer `{API_TOKEN}`.
+    </ParamField>
+  </Expandable>
+</ExpandableGroup>
+
+Dive deeper into [components](/docs/components) or [advanced workflows](/docs/workflows) next.

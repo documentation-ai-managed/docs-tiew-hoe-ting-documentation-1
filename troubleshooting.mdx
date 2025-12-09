@@ -1,0 +1,150 @@
+---
+title: Troubleshooting
+description: Guidance on resolving common issues encountered while using the platform.
+---
+
+## Common Issues
+
+Encounter login failures, slow page loads, or integration glitches with Tiew Hoe Ting? Follow these structured steps to diagnose and fix problems quickly. Start by checking your browser console for errors, then proceed to topic-specific solutions.
+
+<Callout kind="tip">
+  Enable developer tools in your browser (`F12` or right-click > Inspect) to view console logs and network requests before troubleshooting.
+</Callout>
+
+<Tabs>
+  <Tab title="Login Problems" icon="log-in">
+
+## Verify Credentials
+
+Ensure you use the correct email and password.
+
+<Steps>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Clear cookies and cache for the Tiew Hoe Ting domain.
+
+    ```bash
+    # Chrome: Settings > Privacy > Clear browsing data
+    # Or use DevTools: Application tab > Clear storage
+    ```
+  </Step>
+  <Step title="Check Network Tab" icon="network">
+    Open DevTools Network tab and attempt login. Look for `401` or `403` status codes.
+  </Step>
+  <Step title="Reset Password" icon="key-round">
+    Visit `/reset-password` and follow the email link.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  // Test login API directly
+  fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'user@example.com', password: 'securepass' })
+  }).then(res => console.log(res.status));
+  ```
+  ```bash
+  curl -X POST https://tiewhoeting.com/api/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"user@example.com","password":"securepass"}'
+  ```
+</CodeGroup>
+
+If issues persist, contact support with console screenshots.
+
+  </Tab>
+
+  <Tab title="Page Loading Errors" icon="alert-triangle">
+
+## Diagnose Slow Loads
+
+Pages stuck or timing out? Check connectivity and resources.
+
+<Steps>
+  <Step title="Test Connectivity" icon="wifi">
+    Ping `tiewhoeting.com` and verify DNS resolution.
+  </Step>
+  <Step title="Inspect Resources" icon="package">
+    In DevTools, filter for failed loads (red entries) in Network tab.
+  </Step>
+  <Step title="Disable Extensions" icon="plug">
+    Test in incognito mode to rule out ad blockers or VPNs.
+  </Step>
+</Steps>
+
+| Symptom | Possible Cause | Quick Fix |
+|---------|----------------|-----------|
+| `<100ms` loads fail | Network throttle | Switch networks |
+| JS bundle 404 | Cache issue | Hard refresh `Ctrl+Shift+R` |
+| Blank screen | JS error | Check console for `Uncaught` errors |
+
+<Callout kind="alert">
+  Response times exceeding `>5s`? Run a Lighthouse audit in DevTools for performance scores.
+</Callout>
+
+  </Tab>
+
+  <Tab title="Integration Issues" icon="link">
+
+## Fix API/Webhook Problems
+
+Integrations failing? Validate keys and endpoints.
+
+<Steps>
+  <Step title="Validate API Key" icon="key">
+    Copy your key from dashboard > Settings > API Keys.
+  </Step>
+  <Step title="Test Endpoint" icon="zap">
+    Use a tool like Postman to hit your webhook URL.
+  </Step>
+  <Step title="Check Logs" icon="file-text">
+    View integration logs in dashboard > Integrations.
+  </Step>
+</Steps>
+
+<ParamField header="X-API-Key" param-type="string" required="true">
+  Your secret `{API_KEY}` from dashboard.
+</ParamField>
+
+<ResponseField name="success" field-type="boolean">
+  `true` if integration succeeds.
+</ResponseField>
+
+<CodeGroup>
+  ```javascript
+  // Verify integration
+  const apiKey = 'tht_abc123def456';
+  fetch('https://tiewhoeting.com/api/v1/integrations/verify', {
+    headers: { 'X-API-Key': apiKey }
+  });
+  ```
+</CodeGroup>
+
+  </Tab>
+</Tabs>
+
+<Columns cols={3}>
+  <Card title="Browser Support" icon="globe" href="/docs/browser-compatibility">
+    Check supported versions.
+  </Card>
+  <Card title="Status Page" icon="activity" href="https://status.tiewhoeting.com" target="_blank">
+    View live outages.
+  </Card>
+  <Card title="Contact Support" icon="mail" href="/support">
+    Submit a ticket.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Debugging" default-open="false">
+
+For persistent issues, enable verbose logging:
+
+```javascript
+localStorage.setItem('debugMode', 'true');
+window.location.reload();
+```
+
+Review server-side logs via dashboard if you have admin access. Common edge cases include CORS blocks (`Access-Control-Allow-Origin`)—ensure your domain is whitelisted.
+
+</Expandable>

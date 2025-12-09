@@ -1,0 +1,160 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using Tiew Hoe Ting for documentation management.
+---
+
+## Account and Billing
+
+Manage your Tiew Hoe Ting account effectively to ensure uninterrupted access to documentation features.
+
+<ExpandableGroup>
+
+<Expandable title="How do I create a new account?" default-open="true">
+
+Visit the Tiew Hoe Ting dashboard and click **Sign Up**. Provide your email, create a strong password, and verify your account via the confirmation link. You receive immediate access to the free tier.
+
+</Expandable>
+
+<Expandable title="What payment methods do you accept?">
+
+Tiew Hoe Ting supports credit cards (Visa, Mastercard, Amex), PayPal, and bank transfers for annual plans. Update methods in **Account > Billing**.
+
+</Expandable>
+
+<Expandable title="How is billing calculated?">
+
+Monthly plans bill on the 1st; annual plans offer a 20% discount and bill upfront. Pro tier starts at `{49/month}` per user. Prorate upgrades instantly.
+
+<Callout kind="tip">
+  Export invoices from **Account > Billing > Downloads**.
+</Callout>
+
+</Expandable>
+
+</ExpandableGroup>
+
+## Troubleshooting Tips
+
+Resolve common issues quickly with these platform-specific guides.
+
+<Tabs>
+
+<Tab title="MDX Parsing Errors" icon="code">
+
+Follow these steps to fix `{Could not parse expression with acorn}` errors:
+
+<Steps>
+
+<Step title="Check Frontmatter" icon="file-text">
+
+Ensure no blank lines inside YAML frontmatter.
+
+````mdx
+---
+title: "Page Title"
+description: "Brief description."
+---
+````
+
+</Step>
+
+<Step title="Escape Special Characters">
+
+Wrap `{`, `}`, `<`, `>` in backticks in prose: `{API_KEY}`, `<100ms`.
+
+</Step>
+
+<Step title="Validate JSX">
+
+Use double quotes for strings: `title="Text"`, not single quotes.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+<Tab title="Build Failures" icon="alert-triangle">
+
+1. Clear cache: `npm run clean`
+2. Reinstall: `npm install`
+3. Check Node version (`>18`).
+
+<Callout kind="danger">
+  Avoid mixing tabs and spaces in code blocks.
+</Callout>
+
+</Tab>
+
+<Tab title="Slow Loading" icon="loader">
+
+Optimize images with `width` and `height` attributes:
+
+```jsx
+<Image src="/docs/screenshot.png" alt="Dashboard" width={800} height={600} />
+```
+
+</Tab>
+
+</Tabs>
+
+## Best Practices
+
+Follow these guidelines to create high-quality documentation pages.
+
+<Columns cols={2}>
+
+<Card title="Organize Content" icon="layout" horizontal>
+
+Use H2 for main sections, H3 for subsections. Maintain hierarchy without skips.
+
+**Benefits:**
+- Improves SEO
+- Enhances readability
+- Enables table of contents
+
+</Card>
+
+<Card title="Leverage Components" icon="components">
+
+Incorporate 5-8 diverse components per page:
+
+| Type | Examples |
+|------|----------|
+| Visual | `<Columns>`, `<Tabs>` |
+| Instructional | `<Steps>`, `<CodeGroup>` |
+| Supporting | `<Callout>`, `<Expandable>` |
+
+</Card>
+
+</Columns>
+
+### Code Examples
+
+Use `<CodeGroup>` for multi-language snippets.
+
+<CodeGroup tabs="JavaScript,Python">
+
+```javascript
+// Install Tiew Hoe Ting CLI
+await import('tiew-hoe-ting/docs').setup();
+```
+
+```python
+# Configure docs site
+from tiew import Docs
+docs = Docs(site="my-project")
+docs.build()
+```
+
+</CodeGroup>
+
+### Version Control Integration
+
+Commit MDX files directly to GitHub. Use branches for previews.
+
+<Callout kind="success">
+  Enable GitHub Actions for auto-builds on push.
+</Callout>
+
+For advanced workflows, integrate with CI/CD pipelines to deploy updates automatically. This setup ensures your documentation stays current with project changes.

@@ -1,0 +1,116 @@
+---
+title: Managing Your Documentation
+description: Learn how to create, edit, organize, and collaborate on documentation within your Tiew Hoe Ting space.
+---
+
+## Overview
+
+Tiew Hoe Ting provides a powerful documentation space where you manage all project docs efficiently. Create new pages, edit content with MDX support, organize using folders, and collaborate with your team seamlessly. Start by familiarizing yourself with the core workflows below.
+
+<Columns cols={3}>
+  <Card title="Create Pages" icon="file-plus" href="#creating-pages">
+    Build new documentation pages quickly.
+  </Card>
+  <Card title="Organize Folders" icon="folder" href="#organizing-folders">
+    Structure your docs hierarchically.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration">
+    Share, review, and merge changes.
+  </Card>
+</Columns>
+
+## Creating and Editing Pages
+
+Follow these steps to create your first page. Tiew Hoe Ting supports rich MDX formatting for interactive docs.
+
+<Steps>
+  <Step title="Create a New Page" icon="plus">
+    Navigate to your space dashboard. Click the `New Page` button and select `MDX Document`. Enter a title like `api-reference.mdx`.
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    Start every page with YAML frontmatter. Use this template:
+
+    <CodeGroup tabs="MDX">
+      ```mdx
+      ---
+      title: API Reference
+      description: Complete API documentation.
+      ---
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Edit Content" icon="edit-3">
+    Write in Markdown or add components like `<Callout>`. Preview changes in real-time. Save with `Ctrl+S` or the save icon.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Click `Publish` to make it live. Changes deploy automatically.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always escape special characters like `{variable}` or `<Component>` with backticks in prose to avoid parsing errors.
+</Callout>
+
+## Organizing with Folders
+
+Keep your documentation structured using folders. Create a hierarchy for better navigation.
+
+| Folder Path          | Purpose                          | Example Pages                  |
+|----------------------|----------------------------------|--------------------------------|
+| `/guides/`           | User tutorials and quickstarts   | `quickstart.mdx`, `advanced.mdx` |
+| `/api/`              | API references and endpoints     | `endpoints.mdx`, `auth.mdx`    |
+| `/changelog/`        | Release notes                    | `v2.0.0.mdx`, `v1.5.0.mdx`     |
+
+```mermaid
+graph TD
+    A[Root] --> B[guides]
+    A --> C[api]
+    A --> D[changelog]
+    B --> E[quickstart.mdx]
+    C --> F[endpoints.mdx]
+```
+
+Use the folder icon in the sidebar to create, rename, or nest folders.
+
+## Collaboration Features
+
+Invite team members and work together efficiently.
+
+<Tabs>
+  <Tab title="Sharing" icon="share-2">
+    Generate shareable links or invite users via email. Set permissions: view, edit, or admin.
+
+    <CodeGroup tabs="API,CLI">
+      ```javascript
+      // Share via API
+      await tiewClient.sharePage({ pageId: "abc123", role: "editor" });
+      ```
+      ```bash
+      # CLI command
+      tiew share abc123 --role editor --user team@example.com
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Comments & Reviews" icon="message-circle">
+    Add inline comments on any section. Use `@mentions` for notifications, like `@john-review-this-section`.
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    View changes, revert, or compare versions. Merge branches for large updates.
+  </Tab>
+</Tabs>
+
+<ExpandableGroup>
+  <Expandable title="Advanced Permissions" default-open="false">
+    Customize roles with granular controls:
+
+    | Role     | Can View | Can Edit | Can Publish |
+    |----------|----------|----------|-------------|
+    | Viewer   | Yes      | No       | No          |
+    | Editor   | Yes      | Yes      | No          |
+    | Admin    | Yes      | Yes      | Yes         |
+
+    Assign via the space settings panel.
+  </Expandable>
+</ExpandableGroup>
+
+These features ensure your Tiew Hoe Ting documentation stays organized and up-to-date as your project grows.

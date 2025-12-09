@@ -1,0 +1,156 @@
+---
+title: Customizing Your Space
+description: Personalize your documentation space with branding, themes, and advanced settings to match your project's needs.
+---
+
+## Overview
+
+Tailor Tiew Hoe Ting Documentation to reflect your project's identity. Customize brand colors, themes, navigation menus, and manage exports or imports for seamless team collaboration. Start with simple settings and scale to advanced configurations.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#brand-colors">
+    Set primary colors like `#3B82F6` for buttons and links.
+  </Card>
+  <Card title="Navigation" icon="menu" href="#navigation">
+    Reorder menus and add custom sections.
+  </Card>
+  <Card title="Export/Import" icon="download" href="#export-import">
+    Backup or migrate your entire space.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Save changes after each customization to see updates live in your documentation.
+</Callout>
+
+## Brand Colors and Themes
+
+Define your space's visual identity using brand colors and themes. Use the primary color `#3B82F6` for Tiew Hoe Ting Documentation as a starting point.
+
+### Set Brand Colors
+
+Follow these steps to apply your colors:
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Space Settings** > **Branding**.
+  </Step>
+  <Step title="Enter Colors" icon="palette">
+    Input your hex code, such as `#3B82F6` for primary.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview the theme and click **Apply**.
+  </Step>
+</Steps>
+
+Configure colors in your `config.json` file:
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "branding": {
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#1E40AF",
+      "background": "#FFFFFF"
+    }
+  }
+  ```
+  ```yaml
+  branding:
+    primaryColor: "#3B82F6"
+    secondaryColor: "#1E40AF"
+    background: "#FFFFFF"
+  ```
+</CodeGroup>
+
+### Theme Variants
+
+Switch between themes based on user preferences.
+
+<Tabs>
+  <Tab title="Light Theme" icon="sun">
+    Ideal for daytime reading with high contrast.
+    
+    ```json
+    {
+      "theme": "light",
+      "primaryColor": "#3B82F6"
+    }
+    ```
+  </Tab>
+  <Tab title="Dark Theme" icon="moon">
+    Reduces eye strain in low-light environments.
+    
+    ```json
+    {
+      "theme": "dark",
+      "primaryColor": "#60A5FA"
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Navigation Customization
+
+Reorder pages, add custom links, and group sections for intuitive navigation.
+
+<Expandable title="Advanced Navigation JSON" default-open="false">
+
+Edit your navigation structure directly:
+
+```json
+{
+  "nav": [
+    {
+      "title": "Home",
+      "href": "/"
+    },
+    {
+      "title": "API Reference",
+      "children": [
+        { "title": "Endpoints", "href": "/api" }
+      ]
+    }
+  ]
+}
+```
+
+</Expandable>
+
+Use these steps to customize visually:
+
+1. Go to **Navigation Editor**.
+2. Drag items to reorder.
+3. Add folders for sub-sections.
+4. Save and publish.
+
+## Export and Import Options
+
+Manage your documentation data efficiently.
+
+| Action       | Format     | Use Case                          |
+|--------------|------------|-----------------------------------|
+| Export Space | ZIP/JSON  | Backup or migrate to new space   |
+| Import Pages | MDX/JSON  | Bulk upload from external source |
+| Export PDF   | PDF       | Share static version             |
+
+<Callout kind="alert">
+  Exports include all pages and assets. Verify file sizes before importing large spaces.
+</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Export Steps">
+    
+    1. Select **Export** from settings.
+    2. Choose format (JSON recommended for imports).
+    3. Download the archive.
+    
+  </Expandable>
+  <Expandable title="Import Steps">
+    
+    1. Prepare your MDX files or JSON export.
+    2. Upload via **Import** tool.
+    3. Review and resolve conflicts.
+    
+  </Expandable>
+</ExpandableGroup>

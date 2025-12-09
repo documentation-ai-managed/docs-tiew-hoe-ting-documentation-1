@@ -1,0 +1,145 @@
+---
+title: Quickstart Guide
+description: Get started quickly by setting up your first documentation space and creating your initial pages.
+---
+
+## Overview
+
+Tiew Hoe Ting Documentation helps you organize project docs efficiently. Set up your account, create a space, and add your first page in under five minutes. Follow these steps to launch your documentation site.
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[Create Space]
+    B --> C[Add First Doc]
+    C --> D[Publish Site]
+```
+
+## Quickstart Steps
+
+Use these numbered steps to complete setup. Each takes less than a minute.
+
+<Steps>
+  <Step title="Create Your Account" icon="user-plus">
+
+    Visit the Tiew Hoe Ting sign-up page at `https://app.tiewhoeting.com/signup`.
+
+    Fill in your email and password. Verify your email address immediately.
+
+    <Callout kind="tip">
+      Enable two-factor authentication for added security.
+    </Callout>
+
+  </Step>
+
+  <Step title="Create a New Space" icon="plus">
+
+    From the dashboard, click **New Space**.
+
+    Enter a name like "My Project Docs" and select your brand color `#3B82F6`.
+
+    Choose **Public** or **Private** visibility. Click **Create**.
+
+  </Step>
+
+  <Step title="Add Your First Document" icon="file-text">
+
+    In your new space, select **New Page** and choose `quickstart.mdx`.
+
+    Paste this starter MDX content:
+
+    <CodeGroup tabs="MDX,Bash">
+      ```mdx
+      ---
+      title: Welcome
+      description: Your first doc page.
+      ---
+
+      ## Hello World
+
+      Welcome to Tiew Hoe Ting Documentation!
+      ```
+
+      ```bash
+      # Create via CLI (install first: npm i -g @tiewhoeting/cli)
+      tiew-cli space create "My Project Docs" --color #3B82F6
+      tiew-cli page add quickstart.mdx --space "My Project Docs"
+      ```
+    </CodeGroup>
+
+    Preview and click **Publish**.
+
+  </Step>
+</Steps>
+
+## Platform Setup Options
+
+Install and configure Tiew Hoe Ting tools based on your environment.
+
+<Tabs>
+  <Tab title="VS Code" icon="code">
+
+    Install the Tiew Hoe Ting extension from the marketplace.
+
+    1. Open VS Code.
+    2. Search for "Tiew Hoe Ting MDX" and install.
+    3. Sync your space ID: `tiew.sync --space my-project-docs`.
+
+    Edit files locally and push changes with `tiew push`.
+
+  </Tab>
+
+  <Tab title="CLI" icon="terminal">
+
+    Install the CLI globally:
+
+    ```bash
+    npm install -g @tiewhoeting/cli
+    tiew login
+    ```
+
+    Create spaces and pages programmatically.
+
+  </Tab>
+
+  <Tab title="GitHub" icon="github">
+
+    Connect your space to a repo.
+
+    Push MDX files to `docs/` folder. Auto-builds trigger on commits.
+
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Explore these features to enhance your docs.
+
+<Columns cols={3}>
+  <Card title="Customize Theme" icon="palette" href="/docs/themes">
+    Apply your brand color `#3B82F6` and custom logos.
+  </Card>
+
+  <Card title="Invite Collaborators" icon="users" href="/docs/teams">
+    Add team members with edit permissions.
+  </Card>
+
+  <Card title="Publish & Share" icon="globe" href="/docs/publishing">
+    Generate a live site and share the URL.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+  **Space not visible?** Refresh the dashboard or check permissions.
+
+  **MDX parsing error?** Ensure no raw `{` or `<` in prose—wrap in backticks like `{variable}`.
+
+  **CLI auth failed?** Run `tiew login` again.
+
+</Expandable>
+
+<Callout kind="success">
+
+  Congratulations! Your first documentation space is live. Visit your space URL to share with your team.
+
+</Callout>
